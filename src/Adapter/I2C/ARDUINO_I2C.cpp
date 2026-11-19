@@ -1,74 +1,12 @@
 #define ISL_INTERNAL
-#include "Adapter/I2C.h"
+#include "Adapter/I2C/I2CAdapter.h"
 
 //#define ARDUINO
 #ifdef ARDUINO
 
 #include "Logger.h"
 
-
-IntroSatLib::interfaces::I2C::I2C(I2C_HANDLE_TYPE *hi2c): _hi2c(hi2c)
-{
-}
-
-IntroSatLib::interfaces::I2C::I2C(I2C_HANDLE_TYPE *hi2c, I2CSpeed speed): _hi2c(hi2c), _speed(speed)
-{
-}
-
-
-//IntroSatLib::interfaces::I2C::I2C(TwoWire &hi2c): _hi2c(hi2c)
-//{
-//}
-//
-//IntroSatLib::interfaces::I2C::I2C(TwoWire &hi2c, I2CSpeed speed): _hi2c(hi2c), _speed(speed)
-//{
-//}
-
-IntroSatLib::interfaces::I2C::I2C(const I2C& other)
-{
-	_hi2c = other._hi2c;
-	_speed = other._speed;
-}
-
-IntroSatLib::interfaces::I2C::I2C(I2C&& other)
-{
-	_hi2c = other._hi2c;
-	_speed = other._speed;
-}
-
-IntroSatLib::interfaces::I2C& IntroSatLib::interfaces::I2C::operator=(const I2C& other)
-{
-	if (this == &other)
-	{
-		return *this;
-	}
-	_hi2c = other._hi2c;
-	_speed = other._speed;
-	return *this;
-}
-
-IntroSatLib::interfaces::I2C& IntroSatLib::interfaces::I2C::operator=(I2C&& other)
-{
-	if (this == &other)
-	{
-		return *this;
-	}
-	_hi2c = other._hi2c;
-	_speed = other._speed;
-	return *this;
-}
-ISL_StatusTypeDef IntroSatLib::interfaces::I2C::isReady(uint8_t deviceAddress, uint8_t waitIsReady)
-{
-	ASSERT_I2C_HAVE();
-	while(true)
-	{
-		ISL_StatusTypeDef status = innerIsReady(deviceAddress);
-		if (status == ISL_StatusTypeDef::ISL_OK) { return ISL_StatusTypeDef::ISL_OK; }
-		if (waitIsReady == 0) { return status; }
-	}
-}
-
-ISL_StatusTypeDef IntroSatLib::interfaces::I2C::innerIsReady(uint8_t deviceAddress)
+ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::innerIsReady(uint8_t deviceAddress)
 {
 	LOG_I2C_ADDRESS();
 	logText(": ");
@@ -96,7 +34,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2C::innerIsReady(uint8_t deviceAddre
 }
 
 
-ISL_StatusTypeDef IntroSatLib::interfaces::I2C::read(uint8_t deviceAddress, uint8_t* data, uint8_t nBytes)
+ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::read(uint8_t deviceAddress, uint8_t* data, uint8_t nBytes)
 {
 	ASSERT_I2C_HAVE();
 	LOG_I2C_ADDRESS();
@@ -148,7 +86,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2C::read(uint8_t deviceAddress, uint
 	return status;
 }
 
-ISL_StatusTypeDef IntroSatLib::interfaces::I2C::readMem(uint8_t deviceAddress, uint8_t reg, uint8_t* data, uint8_t nBytes)
+ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::readMem(uint8_t deviceAddress, uint8_t reg, uint8_t* data, uint8_t nBytes)
 {
 	ASSERT_I2C_HAVE();
 	LOG_I2C_ADDRESS();
@@ -201,14 +139,14 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2C::readMem(uint8_t deviceAddress, u
 	return status;
 }
 
-ISL_StatusTypeDef IntroSatLib::interfaces::I2C::write(uint8_t deviceAddress, uint8_t* data, uint8_t nBytes)
+ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::write(uint8_t deviceAddress, uint8_t* data, uint8_t nBytes)
 {
 	ASSERT_I2C_HAVE();
 	LOG_I2C_ADDRESS();
 	logText(" write ");
 	logNumber(nBytes);
 	logText(" bytes ");
-	LOG_I2C_BUFFER(", ", data, Nbytes);
+	LOG_I2C_BUFFER(", ", data, nBytes);
 	logText(" > ");
 
 	/* TODO according to
@@ -250,7 +188,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2C::write(uint8_t deviceAddress, uin
 	return status;
 }
 
-ISL_StatusTypeDef IntroSatLib::interfaces::I2C::writeMem(uint8_t deviceAddress, uint8_t reg, uint8_t* data, uint8_t nBytes)
+ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::writeMem(uint8_t deviceAddress, uint8_t reg, uint8_t* data, uint8_t nBytes)
 {
 	ASSERT_I2C_HAVE();
 	LOG_I2C_ADDRESS();
@@ -300,12 +238,6 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2C::writeMem(uint8_t deviceAddress, 
 	logStatus(status);
 	logText("\n");
 	return status;
-}
-
-
-
-IntroSatLib::interfaces::I2C::~I2C()
-{
 }
 
 #endif /* HAL_I2C_MODULE_ENABLED */
