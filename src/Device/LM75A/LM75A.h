@@ -12,12 +12,8 @@
 #include "stdint.h"
 #include "string.h"
 #include "stdio.h"
-//#include <functional>
-
 
 namespace IntroSatLib {
-
-
 
 class LM75A: public BaseTemperatureSensor, protected I2CDevice {
 private:
@@ -29,6 +25,7 @@ private:
 		};
 
 	static const uint8_t BASE_ADDRESS = 0x48;
+
 	uint8_t GetConfig();
 
 public:
@@ -82,9 +79,7 @@ public:
 	 */
 	float GetTemperature() override;
 
-/// @cond
 	void PowerDown(bool shutdown);
-/// @endcond
 };
 
 
