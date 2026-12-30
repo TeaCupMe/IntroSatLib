@@ -5,7 +5,7 @@
 
 // TODO move to stm32xxyy_hal.h
 // Set boot memory address depending on platform
-#if defined(ARDUINO_AVR_ATmega328)
+#if defined(__AVR_ATmega328PB__)
     #include "Arduino.h"
     #define BOOT_ADDR 0x7e92
 
