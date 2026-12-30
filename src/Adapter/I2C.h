@@ -13,10 +13,13 @@ namespace interfaces {
  * Platform backends implement this as I2CAdapter (library-internal).
  */
 class I2C {
+protected:
+	static const uint16_t defaultTimeout{100}; // ms
+
 public:
 	virtual ~I2C() = default;
 
-	virtual ISL_StatusTypeDef isReady(uint8_t deviceAddress, uint8_t waitIsReady = 0) = 0;
+	virtual ISL_StatusTypeDef isReady(uint8_t deviceAddress, uint8_t waitIsReady = 0, uint16_t timeout = defaultTimeout) = 0;
 
 	virtual ISL_StatusTypeDef read(uint8_t deviceAddress, uint8_t* data, uint8_t nBytes) = 0;
 

@@ -10,7 +10,8 @@
 #include "stdint.h"
 
 namespace IntroSatLib {
-IntroSatLib::ADS7830::ADS7830(interfaces::I2C& bus, uint8_t address): I2CDevice(bus, address), BaseADC(channelCount)
+
+ADS7830::ADS7830(interfaces::I2C& bus, uint8_t address): I2CDevice(bus, address), BaseADC(channelCount)
 {
 }
 

@@ -12,7 +12,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::innerIsReady(uint8_t devi
 	LOG_I2C_ADDRESS();
 	logText(": ");
 	ISL_StatusTypeDef status = logStatus(
-			(ISL_StatusTypeDef) HAL_I2C_IsDeviceReady(_hi2c, deviceAddress << 1, 1, 1000)
+			(ISL_StatusTypeDef) HAL_I2C_IsDeviceReady(_hi2c, deviceAddress << 1, 1, defaultTimeout)
 	);
 	logText("\n");
 	return status;
@@ -27,7 +27,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::read(uint8_t deviceAddres
 	logText("bytes > ");
 
 	ISL_StatusTypeDef status = logStatus(
-			static_cast<ISL_StatusTypeDef>(HAL_I2C_Master_Receive(_hi2c, deviceAddress << 1, data, nBytes, 1000))
+			static_cast<ISL_StatusTypeDef>(HAL_I2C_Master_Receive(_hi2c, deviceAddress << 1, data, nBytes, defaultTimeout))
 	);
 	if (status == ISL_StatusTypeDef::ISL_OK) { LOG_I2C_BUFFER(", ", data, nBytes); }
 	else {I2C_ErrorAnalyzer(_hi2c);}
@@ -54,7 +54,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::readMem(uint8_t deviceAdd
 			I2C_MEMADD_SIZE_8BIT,
 			data,
 			nBytes,
-			1000
+			defaultTimeout
 		)
 	);
 
@@ -75,7 +75,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::write(uint8_t deviceAddre
 	LOG_I2C_BUFFER(", ", data, nBytes);
 	logText(" > ");
 	ISL_StatusTypeDef status = logStatus(
-			(ISL_StatusTypeDef) HAL_I2C_Master_Transmit(_hi2c, deviceAddress << 1, data, nBytes, 1000)
+			(ISL_StatusTypeDef) HAL_I2C_Master_Transmit(_hi2c, deviceAddress << 1, data, nBytes, defaultTimeout)
 	);
 
 	if (status == ISL_StatusTypeDef::ISL_OK) { LOG_I2C_BUFFER(", ", data, nBytes); }
@@ -104,7 +104,7 @@ ISL_StatusTypeDef IntroSatLib::interfaces::I2CAdapter::writeMem(uint8_t deviceAd
 				I2C_MEMADD_SIZE_8BIT,
 				data,
 				nBytes,
-				1000)
+				defaultTimeout)
 	);
 	if (status == ISL_StatusTypeDef::ISL_OK) { LOG_I2C_BUFFER(", ", data, nBytes); }
 	else {I2C_ErrorAnalyzer(_hi2c);}

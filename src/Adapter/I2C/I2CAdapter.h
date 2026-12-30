@@ -2,6 +2,7 @@
 #define ADAPTER_I2C_I2CADAPTER_H_
 
 #include "Adapter/I2C.h"
+#include "Adapter/System.h"
 #include "Logger.h"
 
 #ifdef ARDUINO
@@ -106,6 +107,7 @@ private:
 	I2C_HANDLE_TYPE *_hi2c = 0;
 	I2CSpeed _speed = I2CSpeed::Standard;
 	ISL_StatusTypeDef innerIsReady(uint8_t address);
+
 public:
 
 	/**
@@ -185,15 +187,20 @@ public:
 	 * @returns 0, если устройство доступно
 	 * @returns 1, если с устройством произошла ошибка
 	 */
-	ISL_StatusTypeDef isReady(uint8_t deviceAddress, uint8_t waitIsReady = 0) override
+	ISL_StatusTypeDef isReady(uint8_t deviceAddress, uint8_t waitIsReady = 0, uint16_t timeout = defaultTimeout) override
 	{
 		ASSERT_I2C_HAVE();
-		while(true)
+		ISL_StatusTypeDef status = ISL_ERROR;
+		uint16_t start_tick = system::GetTick();
+
+		while((system::GetTick() - start_tick) < timeout)
 		{
-			ISL_StatusTypeDef status = innerIsReady(deviceAddress);
+			status = innerIsReady(deviceAddress);
 			if (status == ISL_StatusTypeDef::ISL_OK) { return ISL_StatusTypeDef::ISL_OK; }
 			if (waitIsReady == 0) { return status; }
 		}
+
+		return status;
 	}
 
 	/**

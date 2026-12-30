@@ -10,14 +10,17 @@ namespace IntroSatLib {
 
 MotorFlyWheel::MotorFlyWheel(interfaces::I2C& bus, uint8_t address): BaseFlyWheel(bus, address)
 {
+	_channel = 1;
 }
 
 MotorFlyWheel::MotorFlyWheel(interfaces::I2C_HANDLE_TYPE& hi2c, uint8_t address): BaseFlyWheel(hi2c, address)
 {
+	_channel = 1;
 }
 
 MotorFlyWheel::MotorFlyWheel(interfaces::I2C_HANDLE_TYPE* hi2c, uint8_t address): BaseFlyWheel(hi2c, address)
 {
+	_channel = 1;
 }
 
 MotorFlyWheel::MotorFlyWheel(const MotorFlyWheel &other): BaseFlyWheel(other)
