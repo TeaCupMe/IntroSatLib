@@ -67,7 +67,9 @@ public:
 	 * \~english @param address - device address on the I2C bus. Default is 0x1C
 	 * \~russian @param address - адрес устройства на шине I2C. По умолчанию 0x1C
 	 */
-	LIS3MDL(interfaces::I2C i2c, uint8_t address = BASE_ADDRESS);
+	LIS3MDL(interfaces::I2C& bus, uint8_t address = BASE_ADDRESS);
+	LIS3MDL(interfaces::I2C_HANDLE_TYPE& hi2c, uint8_t address = BASE_ADDRESS);
+	LIS3MDL(interfaces::I2C_HANDLE_TYPE* hi2c, uint8_t address = BASE_ADDRESS);
 
 	/**
 	 * \~english @brief Initialize the LIS3MDL sensor

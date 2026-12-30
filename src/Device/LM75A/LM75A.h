@@ -12,12 +12,8 @@
 #include "stdint.h"
 #include "string.h"
 #include "stdio.h"
-//#include <functional>
-
 
 namespace IntroSatLib {
-
-
 
 class LM75A: public BaseTemperatureSensor, protected I2CDevice {
 private:
@@ -32,6 +28,7 @@ private:
 	uint8_t GetConfig();
 
 public:
+
 	/**
 	 * \~english @brief Construct a new LM75A object
 	 * \~russian @brief Создание нового объекта LM75A
@@ -41,7 +38,9 @@ public:
 	 * \~english @param address - The address of the device on the I2C bus. Default is 0x48
 	 * \~russian @param address - Адрес устройства на шине I2C. По умолчанию 0x48
 	 */
-	LM75A(interfaces::I2C i2c, uint8_t address = BASE_ADDRESS);
+	LM75A(interfaces::I2C& bus, uint8_t address = BASE_ADDRESS);
+	LM75A(interfaces::I2C_HANDLE_TYPE& hi2c, uint8_t address = BASE_ADDRESS);
+	LM75A(interfaces::I2C_HANDLE_TYPE* hi2c, uint8_t address = BASE_ADDRESS);
 
 	/**
 	 * \~english @brief Initialize the LM75A sensor
@@ -82,9 +81,7 @@ public:
 	 */
 	float GetTemperature() override;
 
-/// @cond
 	void PowerDown(bool shutdown);
-/// @endcond
 };
 
 

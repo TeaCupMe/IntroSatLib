@@ -121,7 +121,9 @@ public:
     * \~english @param i2c The I2C interface to use for communication with the magnetometer. Wire in Arduino IDE, I2C_HandleTypeDef in STM32CubeIDE.
     * \~russian @param i2c Интерфейс I2C, используемый для взаимодействия с магнитометром. Wire в Arduino IDE, I2C_HandleTypeDef в STM32CubeIDE.
     */
-	LIS2MDL(interfaces::I2C i2c);
+	LIS2MDL(interfaces::I2C& bus);
+	LIS2MDL(interfaces::I2C_HANDLE_TYPE& hi2c);
+	LIS2MDL(interfaces::I2C_HANDLE_TYPE* hi2c);
 
     /**
     * \~english @brief Initialize the LIS2MDL sensor.
